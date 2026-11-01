@@ -9,7 +9,31 @@ Task 1: Developer Salary Analysis
 
 
 def total_salary(path: str) -> tuple[int, float]:
-    pass  # TODO: your solution
+    """Return (total, average) salary from a 'Full Name,salary' file."""
+    rows = []
+
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+
+            for row in file:
+                try:
+                    _, salary = row.split(",")
+                    rows.append(int(salary))
+                except ValueError:
+                    print("Недопустимий формат запису")
+
+    except FileNotFoundError:
+        print("Файл не знайдено")
+
+    except OSError:
+        print("Не вдалося відкрити файл")
+
+    except UnicodeDecodeError:
+        print("Неможливо розкодувати файл")
+
+    total = sum(rows)
+    average = total / len(rows) if rows else 0
+    return total, average
 
 
 if __name__ == "__main__":

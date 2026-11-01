@@ -9,7 +9,28 @@ Task 2: Cats Information
 
 
 def get_cats_info(path: str) -> list[dict[str, str]]:
-    pass  # TODO: your solution
+    """Return a list of cats {"id", "name", "age"} from an 'id,name,age' file."""
+    rows = []
+
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+            for row in file:
+                try:
+                    cat_id, name, age = (part.strip() for part in row.split(","))
+                    rows.append({"id": cat_id, "name": name, "age": age})
+                except ValueError:
+                    print("Недопустимий формат запису")
+
+    except FileNotFoundError:
+        print("Файл не знайдено")
+
+    except OSError:
+        print("Не вдалося відкрити файл")
+
+    except UnicodeDecodeError:
+        print("Неможливо розкодувати файл")
+
+    return rows
 
 
 if __name__ == "__main__":
